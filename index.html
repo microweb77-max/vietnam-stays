@@ -31,7 +31,7 @@ nav button:focus-visible,.card:focus-visible{outline:3px solid var(--gold);outli
 <header>
   <img class="logo" src="logo.png" alt="Vietnam Stays logo">
   <h1>Book the stays from our Reels</h1>
-  <p>Hotels, resorts and homestays picked by a Hanoi local. Tap a card to see live prices and book on Agoda.</p>
+  <p>Hotels, resorts and homestays picked by a Hanoi local. Tap a card to see live prices and book on Agoda. Tours and eSIMs below.</p>
   <a class="ig" href="https://www.instagram.com/shoplex.crossorder/">@shoplex.crossorder</a>
 </header>
 <nav id="cities" aria-label="Filter by city"></nav>
@@ -47,6 +47,15 @@ main{max-width:1100px;margin:0 auto;padding:16px;display:grid;grid-template-colu
 .card .price b{font-size:17px}
 .card .go{margin-inline-start:auto;background:var(--red);color:#fff;border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px}
 </style>
+<style>
+.plan{max-width:1100px;margin:8px auto 0;padding:0 16px}
+.plan h2{font-size:18px;margin:8px 0 10px}
+.plan .btns{display:flex;gap:10px;flex-wrap:wrap}
+.plan a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;background:var(--card);border:2px solid var(--red);font-weight:700;font-size:15px;text-decoration:none}
+.plan a.esim{border-color:var(--gold)}
+.plan a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+</style>
+<section class="plan" aria-labelledby="planh"><h2 id="planh">Plan the rest of your trip</h2><div class="btns" id="plan"></div></section>
 <main id="list" aria-live="polite"></main>
 
 <style>
@@ -54,7 +63,7 @@ footer{max-width:760px;margin:12px auto 40px;padding:0 20px;font-size:13px;color
 </style>
 <footer>
   <p>Prices are the lowest nightly rate we saw on Agoda for Jan 13, 2027, before taxes. They change by date and country, so check the live price before you book.</p>
-  <p>Some links are affiliate links: if you book through them we may earn a small commission, at no extra cost to you. Photos: Agoda.</p>
+  <p>Some links are affiliate links: if you book through them we may earn a small commission, at no extra cost to you. Tours via Klook, eSIM via Airalo. Photos: Agoda.</p>
 </footer>
 
 <script>
@@ -62,12 +71,21 @@ footer{max-width:760px;margin:12px auto 40px;padding:0 20px;font-size:13px;color
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const list = document.getElementById('list'), nav = document.getElementById('cities');
   let hotels = [], city = 'All';
+  const tours = {Hanoi:'https://klook.tpk.mx/jqrAZCjW','Ha Long':'https://klook.tpk.mx/e90Nk4vV','Ninh Binh':'https://klook.tpk.mx/bJ5WQ1B1',Sapa:'https://klook.tpk.mx/JWcdOrp2','Phu Quoc':'https://klook.tpk.mx/BuaTxA34'};
+  const esim = 'https://airalo.tpk.mx/DxQUv3iu';
+  const plan = document.getElementById('plan');
+  const drawPlan = () => {
+    const cs = city === 'All' ? Object.keys(tours) : (tours[city] ? [city] : []);
+    plan.innerHTML = cs.map(c => `<a href="${esc(tours[c])}" rel="sponsored noopener">🎟️ Things to do in ${esc(c)}</a>`).join('') +
+      `<a class="esim" href="${esc(esim)}" rel="sponsored noopener">📶 Vietnam eSIM for data</a>`;
+  };
   const draw = () => {
     const rows = hotels.filter(h => city === 'All' || h.city === city);
     list.innerHTML = rows.map(h => `<a class="card" href="${esc(h.url)}" rel="sponsored noopener">
       <img src="${esc(h.img)}" alt="${esc(h.name)}" loading="lazy" width="120" height="120">
       <div><div class="city">${esc(h.city)}</div><h2>${esc(h.name)}</h2><p class="note">${esc(h.note)}</p>
       <div class="row"><span class="price">from <b>$${esc(h.price)}</b>/night</span><span>★ ${esc(h.rating)} (${esc(h.reviews)})</span><span class="go">Book</span></div></div></a>`).join('');
+    drawPlan();
     nav.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === city));
   };
   const tabs = () => {
