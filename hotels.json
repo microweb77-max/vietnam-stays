@@ -1,0 +1,90 @@
+[
+ {
+  "id": "sdc",
+  "name": "Hotel de la Coupole – MGallery",
+  "city": "Sapa",
+  "note": "5-star · indoor pool under red chandeliers",
+  "price": 120,
+  "rating": "9.3",
+  "reviews": "6,479",
+  "url": "https://www.agoda.com/hotel-de-la-coupole-mgallery-by-sofitel/hotel/sapa-vn.html",
+  "img": "img-sdc.jpg"
+ },
+ {
+  "id": "spi",
+  "name": "Pistachio Hotel Sapa",
+  "city": "Sapa",
+  "note": "Infinity pool above the clouds",
+  "price": 307,
+  "rating": "9.3",
+  "reviews": "12,038",
+  "url": "https://www.agoda.com/pistachio-hotel-sapa/hotel/sapa-vn.html",
+  "img": "img-spi.jpg"
+ },
+ {
+  "id": "sbb",
+  "name": "Bamboo Sapa Hotel",
+  "city": "Sapa",
+  "note": "Infinity pool facing the mountains",
+  "price": 49,
+  "rating": "9.1",
+  "reviews": "4,674",
+  "url": "https://www.agoda.com/bamboo-sapa-hotel/hotel/sapa-vn.html",
+  "img": "img-sbb.jpg"
+ },
+ {
+  "id": "scl",
+  "name": "Chau Long Sapa II Hotel",
+  "city": "Sapa",
+  "note": "Round window on the mountains",
+  "price": 36,
+  "rating": "8.8",
+  "reviews": "1,853",
+  "url": "https://www.agoda.com/chau-long-sapa-ii-hotel/hotel/sapa-vn.html",
+  "img": "img-scl.jpg"
+ },
+ {
+  "id": "sgl",
+  "name": "Glow SaPa Hotel",
+  "city": "Sapa",
+  "note": "Budget pick with a mountain view",
+  "price": 24,
+  "rating": "9.4",
+  "reviews": "893",
+  "url": "https://www.agoda.com/glow-sapa-hotel/hotel/sapa-vn.html",
+  "img": "img-sgl.jpg"
+ },
+ {
+  "id": "pqhd",
+  "name": "HADU Hotel & Café",
+  "city": "Phu Quoc",
+  "note": "Pastel streets near Long Beach",
+  "price": 52,
+  "rating": "9.0",
+  "reviews": "120",
+  "url": "https://www.agoda.com/hadu-hotel-cafe-phu-quoc-h83069979/hotel/phu-quoc-island-vn.html",
+  "img": "img-pqhd.jpg"
+ },
+ {
+  "id": "pqhb",
+  "name": "Herring Beach Hotel",
+  "city": "Phu Quoc",
+  "note": "Pool by the sea, 240 m to the beach",
+  "price": 42,
+  "rating": "8.5",
+  "reviews": "790",
+  "url": "https://www.agoda.com/herring-phu-quoc-hotel/hotel/phu-quoc-island-vn.html",
+  "img": "img-pqhb.jpg"
+ },
+ {
+  "id": "pqbk",
+  "name": "Bareka Hotel",
+  "city": "Phu Quoc",
+  "note": "New in 2025 · sunset balconies",
+  "price": 40,
+  "rating": "8.9",
+  "reviews": "64",
+  "url": "https://www.agoda.com/bareka-hotel-h87924416/hotel/phu-quoc-island-vn.html",
+  "img": "img-pqbk.jpg"
+ }
+]

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vietnam Stays booking links</title>
+<meta name="claude:search" content="A link-in-bio page for the Vietnam Stays | Local Picks Instagram account. Visitors pick a city and tap a hotel card to book it on Agoda. Bold red header with photo cards showing each stay's name, nightly price and rating.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#140c0c);--ink:light-dark(#1b1111,#f6efe9);--soft:light-dark(#6b5b58,#bba9a4);--red:#d4252b;--card:light-dark(#fff6ef,#221616);--gold:#ffc83d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--red);color:#fff;padding:40px 20px 28px;text-align:center}
+header .logo{width:84px;height:84px;border-radius:50%;border:3px solid #fff;object-fit:cover;background:#fff}
+header h1{font-size:36px;line-height:1.05;margin:14px 0 6px;font-weight:800}
+header p{margin:0 auto;max-width:520px;font-size:16px;opacity:.92}
+header .ig{display:inline-block;margin-top:14px;padding:10px 18px;border-radius:999px;background:#fff;color:var(--red);font-weight:700;text-decoration:none}
+nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:18px 16px 4px}
+nav button{font:700 15px Archivo,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--red);background:transparent;color:var(--ink);cursor:pointer}
+nav button[aria-pressed=true]{background:var(--red);color:#fff}
+nav button:focus-visible,.card:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+</style>
+<header>
+  <img class="logo" src="logo.png" alt="Vietnam Stays logo">
+  <h1>Book the stays from our Reels</h1>
+  <p>Hotels, resorts and homestays picked by a Hanoi local. Tap a card to see live prices and book on Agoda.</p>
+  <a class="ig" href="https://www.instagram.com/shoplex.crossorder/">@shoplex.crossorder</a>
+</header>
+<nav id="cities" aria-label="Filter by city"></nav>
+
+<style>
+main{max-width:1100px;margin:0 auto;padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.card{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border-radius:18px;padding:12px;text-decoration:none}
+.card img{width:120px;height:120px;border-radius:12px;object-fit:cover}
+.card .city{font-size:13px;color:var(--red);font-weight:700}
+.card h2{font-size:18px;line-height:1.2;margin:2px 0 4px}
+.card .note{font-size:14px;color:var(--soft);margin:0 0 8px}
+.card .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:14px}
+.card .price b{font-size:17px}
+.card .go{margin-inline-start:auto;background:var(--red);color:#fff;border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px}
+</style>
+<main id="list" aria-live="polite"></main>
+
+<style>
+footer{max-width:760px;margin:12px auto 40px;padding:0 20px;font-size:13px;color:var(--soft);text-align:center}
+</style>
+<footer>
+  <p>Prices are the lowest nightly rate we saw on Agoda for Jan 13, 2027, before taxes. They change by date and country, so check the live price before you book.</p>
+  <p>Some links are affiliate links: if you book through them we may earn a small commission, at no extra cost to you. Photos: Agoda.</p>
+</footer>
+
+<script>
+{
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const list = document.getElementById('list'), nav = document.getElementById('cities');
+  let hotels = [], city = 'All';
+  const draw = () => {
+    const rows = hotels.filter(h => city === 'All' || h.city === city);
+    list.innerHTML = rows.map(h => `<a class="card" href="${esc(h.url)}" rel="sponsored noopener">
+      <img src="${esc(h.img)}" alt="${esc(h.name)}" loading="lazy" width="120" height="120">
+      <div><div class="city">${esc(h.city)}</div><h2>${esc(h.name)}</h2><p class="note">${esc(h.note)}</p>
+      <div class="row"><span class="price">from <b>$${esc(h.price)}</b>/night</span><span>★ ${esc(h.rating)} (${esc(h.reviews)})</span><span class="go">Book</span></div></div></a>`).join('');
+    nav.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === city));
+  };
+  const tabs = () => {
+    const cs = ['All', ...new Set(hotels.map(h => h.city))];
+    nav.innerHTML = cs.map(c => `<button type="button" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+    nav.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { city = b.dataset.c; draw(); } });
+  };
+  fetch('hotels.json').then(r => r.json()).then(d => { hotels = d; tabs(); draw(); })
+    .catch(() => { list.textContent = 'Could not load the hotel list. Please refresh.'; });
+  addEventListener('claude:export', e => e.detail.setRows('#list', hotels.map(h => ({City: h.city, Hotel: h.name, 'From (USD/night)': h.price, Rating: h.rating, Reviews: h.reviews, Link: h.url}))));
+}
+</script>
+</body>
+</html>
