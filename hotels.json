@@ -1,5 +1,65 @@
 [
  {
+  "id": "hph",
+  "name": "Park Haven Hotel",
+  "city": "Hanoi",
+  "note": "New 2024 hotel · guests rate cleanliness 9.1",
+  "price": 20,
+  "rating": "9.2",
+  "reviews": "1,490",
+  "agoda": "https://www.agoda.com/park-haven-hotel/hotel/hanoi-vn.html",
+  "url": "https://www.anrdoezrs.net/click-101966833-17364407?url=https%3A%2F%2Fwww.agoda.com%2Fpark-haven-hotel%2Fhotel%2Fhanoi-vn.html",
+  "img": "img-hph.jpg"
+ },
+ {
+  "id": "hml",
+  "name": "Hanoi Memory Legends Hotel",
+  "city": "Hanoi",
+  "note": "Next to the train tracks · ~10 min walk to Hoan Kiem Lake",
+  "price": 28,
+  "rating": "8.1",
+  "reviews": "3,781",
+  "agoda": "https://www.agoda.com/hanoi-lele-frog-hotel/hotel/hanoi-vn.html",
+  "url": "https://www.anrdoezrs.net/click-101966833-17364407?url=https%3A%2F%2Fwww.agoda.com%2Fhanoi-lele-frog-hotel%2Fhotel%2Fhanoi-vn.html",
+  "img": "img-hml.jpg"
+ },
+ {
+  "id": "hag",
+  "name": "Alley Garden Hotel & Spa",
+  "city": "Hanoi",
+  "note": "New 2026 · spa & massage near St Joseph's Cathedral",
+  "price": 55,
+  "rating": "9.2",
+  "reviews": "241",
+  "agoda": "https://www.agoda.com/alley-garden-hotel-spa/hotel/hanoi-vn.html",
+  "url": "https://www.anrdoezrs.net/click-101966833-17364407?url=https%3A%2F%2Fwww.agoda.com%2Falley-garden-hotel-spa%2Fhotel%2Fhanoi-vn.html",
+  "img": "img-hag.jpg"
+ },
+ {
+  "id": "hal",
+  "name": "Hanoi Allure Hotel",
+  "city": "Hanoi",
+  "note": "Old Quarter · near Beer Street & Long Bien station",
+  "price": 82,
+  "rating": "9.3",
+  "reviews": "5,085",
+  "agoda": "https://www.agoda.com/hanoi-allure-hotel/hotel/hanoi-vn.html",
+  "url": "https://www.anrdoezrs.net/click-101966833-17364407?url=https%3A%2F%2Fwww.agoda.com%2Fhanoi-allure-hotel%2Fhotel%2Fhanoi-vn.html",
+  "img": "img-hal.jpg"
+ },
+ {
+  "id": "hlu",
+  "name": "Lucien Hanoi Lakeside Hotel & Rooftop",
+  "city": "Hanoi",
+  "note": "Rooftop bar with Hoan Kiem Lake views",
+  "price": 102,
+  "rating": "9.4",
+  "reviews": "3,608",
+  "agoda": "https://www.agoda.com/lucien-hanoi-lakeside-hotel-rooftop-h6180866/hotel/hanoi-vn.html",
+  "url": "https://www.anrdoezrs.net/click-101966833-17364407?url=https%3A%2F%2Fwww.agoda.com%2Flucien-hanoi-lakeside-hotel-rooftop-h6180866%2Fhotel%2Fhanoi-vn.html",
+  "img": "img-hlu.jpg"
+ },
+ {
   "id": "sdc",
   "name": "Hotel de la Coupole – MGallery",
   "city": "Sapa",
